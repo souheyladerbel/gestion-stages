@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Tableau de bord - Enseignant</title></head>
+<body>
+<div layout:fragment="content">
+
+    <h2>Mes &eacute;tudiants encadr&eacute;s</h2>
+    <p th:if="${enseignant != null}">
+        Encadrant : <b th:text="${enseignant.nom + ' ' + enseignant.prenom}">prof</b>
+        <span th:if="${enseignant.specialite}" th:text="'(' + ${enseignant.specialite} + ')'"></span>
+    </p>
+    <hr/>
+
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr><th>Matricule</th><th>Nom</th><th>Pr&eacute;nom</th><th>Stage</th><th>Statut</th><th>Suivi</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="e : ${etudiants}">
+                <td th:text="${e.matricule}">M</td>
+                <td th:text="${e.nom}">Nom</td>
+                <td th:text="${e.prenom}">Prenom</td>
+                <td th:text="${e.stage != null ? e.stage.sujet : 'Aucun stage'}">stage</td>
+                <td><span class="label label-default" th:if="${e.stage != null}" th:text="${e.stage.statut}">statut</span></td>
+                <td>
+                    <a th:if="${e.stage != null}" class="btn btn-xs btn-info"
+                       th:href="@{/enseignant/stages/{id}(id=${e.stage.id})}">Suivi du stage</a>
+                    <span th:unless="${e.stage != null}">-</span>
+                </td>
+            </tr>
+            <tr th:if="${etudiants == null or etudiants.isEmpty()}">
+                <td colspan="6" class="text-center">Aucun &eacute;tudiant affect&eacute;.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Enseignants</title></head>
+<body>
+<div layout:fragment="content">
+
+    <h2>Gestion des enseignants</h2>
+    <a class="btn btn-success" th:href="@{/admin/enseignants/nouveau}">+ Nouvel enseignant</a>
+    <hr/>
+
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr><th>Nom</th><th>Pr&eacute;nom</th><th>Email</th><th>Sp&eacute;cialit&eacute;</th>
+                <th>Grade</th><th>Nb &eacute;tudiants</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="e : ${enseignants}">
+                <td th:text="${e.nom}">Nom</td>
+                <td th:text="${e.prenom}">Prenom</td>
+                <td th:text="${e.email}">email</td>
+                <td th:text="${e.specialite}">spec</td>
+                <td th:text="${e.grade}">grade</td>
+                <td th:text="${e.etudiants != null ? e.etudiants.size() : 0}">0</td>
+                <td>
+                    <a class="btn btn-xs btn-primary" th:href="@{/admin/enseignants/{id}/modifier(id=${e.id})}">Modifier</a>
+                    <a class="btn btn-xs btn-danger" th:href="@{/admin/enseignants/{id}/supprimer(id=${e.id})}"
+                       onclick="return confirm('Supprimer cet enseignant ?')">Supprimer</a>
+                </td>
+            </tr>
+            <tr th:if="${enseignants.isEmpty()}"><td colspan="7" class="text-center">Aucun enseignant.</td></tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

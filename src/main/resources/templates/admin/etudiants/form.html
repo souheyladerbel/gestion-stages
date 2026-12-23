@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>&Eacute;tudiant</title></head>
+<body>
+<div layout:fragment="content">
+
+    <h2 th:text="${etudiant.id == null} ? 'Ajouter un étudiant' : 'Modifier étudiant'">Formulaire</h2>
+    <hr/>
+
+    <form th:action="@{/admin/etudiants}" th:object="${etudiant}" method="post" class="form-horizontal"
+          style="max-width:600px;">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Nom</label>
+            <div class="col-sm-9"><input class="form-control" th:field="*{nom}" required/></div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Pr&eacute;nom</label>
+            <div class="col-sm-9"><input class="form-control" th:field="*{prenom}" required/></div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Email</label>
+            <div class="col-sm-9"><input type="email" class="form-control" th:field="*{email}"/></div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Matricule</label>
+            <div class="col-sm-9"><input class="form-control" th:field="*{matricule}"/></div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Niveau</label>
+            <div class="col-sm-9"><input class="form-control" th:field="*{niveau}"/></div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Fili&egrave;re</label>
+            <div class="col-sm-9"><input class="form-control" th:field="*{filiere}"/></div>
+        </div>
+        <hr/>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Identifiant</label>
+            <div class="col-sm-9"><input class="form-control" th:field="*{username}" required/></div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Mot de passe</label>
+            <div class="col-sm-9"><input class="form-control" th:field="*{password}" required/></div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-sm-offset-3 col-sm-9">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a class="btn btn-default" th:href="@{/admin/etudiants}">Annuler</a>
+            </div>
+        </div>
+    </form>
+
+</div>
+</body>
+</html>

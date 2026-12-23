@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Stages</title></head>
+<body>
+<div layout:fragment="content">
+
+    <h2>Gestion des stages</h2>
+    <a class="btn btn-success" th:href="@{/admin/stages/nouveau}">+ Nouveau stage</a>
+    <hr/>
+
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr><th>Sujet</th><th>&Eacute;tudiant</th><th>Entreprise</th>
+                <th>D&eacute;but</th><th>Fin</th><th>Statut</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="s : ${stages}">
+                <td th:text="${s.sujet}">sujet</td>
+                <td th:text="${s.etudiant != null ? s.etudiant.nom + ' ' + s.etudiant.prenom : '-'}">etu</td>
+                <td th:text="${s.entreprise != null ? s.entreprise.nom : '-'}">ent</td>
+                <td th:text="${s.dateDebut}">debut</td>
+                <td th:text="${s.dateFin}">fin</td>
+                <td><span class="label label-default" th:text="${s.statut}">statut</span></td>
+                <td>
+                    <a class="btn btn-xs btn-primary" th:href="@{/admin/stages/{id}/modifier(id=${s.id})}">Modifier</a>
+                    <a class="btn btn-xs btn-danger" th:href="@{/admin/stages/{id}/supprimer(id=${s.id})}"
+                       onclick="return confirm('Supprimer ce stage ?')">Supprimer</a>
+                </td>
+            </tr>
+            <tr th:if="${stages.isEmpty()}"><td colspan="7" class="text-center">Aucun stage.</td></tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

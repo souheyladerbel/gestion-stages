@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Gestion des stages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<div class="layout">
+
+    <!-- ===== Barre latérale ===== -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="logo">🎓</span>
+            <span>Gestion des stages</span>
+        </div>
+
+        <ul class="menu">
+            <!-- Administrateur -->
+            <li th:if="${role == 'ADMIN'}"><a th:href="@{/admin}"><span class="ic">📊</span> Tableau de bord</a></li>
+            <li th:if="${role == 'ADMIN'}"><a th:href="@{/admin/etudiants}"><span class="ic">🎓</span> &Eacute;tudiants</a></li>
+            <li th:if="${role == 'ADMIN'}"><a th:href="@{/admin/enseignants}"><span class="ic">👨‍🏫</span> Enseignants</a></li>
+            <li th:if="${role == 'ADMIN'}"><a th:href="@{/admin/entreprises}"><span class="ic">🏢</span> Entreprises</a></li>
+            <li th:if="${role == 'ADMIN'}"><a th:href="@{/admin/stages}"><span class="ic">📋</span> Stages</a></li>
+            <li th:if="${role == 'ADMIN'}"><a th:href="@{/admin/statistiques}"><span class="ic">📈</span> Statistiques</a></li>
+            <!-- Enseignant -->
+            <li th:if="${role == 'ENSEIGNANT'}"><a th:href="@{/enseignant}"><span class="ic">📊</span> Tableau de bord</a></li>
+            <!-- &Eacute;tudiant -->
+            <li th:if="${role == 'ETUDIANT'}"><a th:href="@{/etudiant}"><span class="ic">📊</span> Mon stage</a></li>
+        </ul>
+
+        <div class="foot">
+            <div class="who">
+                <b th:text="${username}">user</b>
+                <span class="tag" th:text="${role}">ROLE</span>
+            </div>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-default btn-xs" type="submit" style="width:100%;">Déconnexion</button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- ===== Contenu ===== -->
+    <main class="main">
+        <div layout:fragment="content">
+            <p>Contenu...</p>
+        </div>
+    </main>
+
+</div>
+</body>
+</html>

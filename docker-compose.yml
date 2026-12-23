@@ -1,0 +1,37 @@
+services:
+
+  # ---- Base de donnees MySQL ----
+  mysql:
+    image: mysql:8.0
+    container_name: gestion-stages-mysql
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: gestion_stages
+    ports:
+      - "3307:3306"            # 3307 sur la machine pour ne pas gener XAMPP (3306)
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ---- Application Spring Boot ----
+  app:
+    build: .
+    container_name: gestion-stages-app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: gestion_stages
+      DB_USER: root
+      DB_PASSWORD: ""
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:

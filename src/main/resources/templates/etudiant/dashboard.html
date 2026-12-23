@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Mon stage</title></head>
+<body>
+<div layout:fragment="content">
+
+    <h2>Mon stage</h2>
+
+    <div th:if="${stage == null}" class="alert alert-warning">
+        Aucun stage ne vous est encore affect&eacute;. Contactez l'administration.
+    </div>
+
+    <div th:if="${stage != null}">
+        <!-- infos du stage -->
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <b>Sujet :</b> <span th:text="${stage.sujet}">s</span><br/>
+                <b>Entreprise :</b> <span th:text="${stage.entreprise != null ? stage.entreprise.nom : '-'}">e</span><br/>
+                <b>Encadrant :</b>
+                <span th:text="${etudiant.encadrant != null ? etudiant.encadrant.nom + ' ' + etudiant.encadrant.prenom : 'Non affect&eacute;'}">enc</span><br/>
+                <b>P&eacute;riode :</b> <span th:text="${stage.dateDebut}">d</span> &rarr; <span th:text="${stage.dateFin}">f</span><br/>
+                <b>Statut :</b> <span class="label label-primary" th:text="${stage.statut}">st</span>
+            </div>
+        </div>
+
+        <!-- avancement -->
+        <h3>Avancement de mes travaux</h3>
+        <table class="table table-bordered">
+            <thead><tr><th>Titre</th><th>Description</th><th>Avancement</th><th>&Eacute;tat</th></tr></thead>
+            <tbody>
+                <tr th:each="et : ${stage.etapes}">
+                    <td th:text="${et.titre}">t</td>
+                    <td th:text="${et.description}">d</td>
+                    <td>
+                        <div class="progress" style="margin:0;">
+                            <div class="progress-bar" th:style="'width:' + ${et.pourcentage} + '%'"
+                                 th:text="${et.pourcentage} + '%'">0%</div>
+                        </div>
+                    </td>
+                    <td>
+                        <span th:if="${et.validee}" class="label label-success">Valid&eacute;e</span>
+                        <span th:unless="${et.validee}" class="label label-warning">En attente</span>
+                    </td>
+                </tr>
+                <tr th:if="${stage.etapes.isEmpty()}"><td colspan="4" class="text-center">Aucune &eacute;tape.</td></tr>
+            </tbody>
+        </table>
+        <form th:action="@{/etudiant/etapes}" th:object="${etape}" method="post" class="well well-sm">
+            <b>D&eacute;clarer un avancement :</b>
+            <div class="row">
+                <div class="col-sm-3"><input class="form-control" placeholder="Titre" th:field="*{titre}"/></div>
+                <div class="col-sm-5"><input class="form-control" placeholder="Description" th:field="*{description}"/></div>
+                <div class="col-sm-2"><input type="number" min="0" max="100" class="form-control" placeholder="%" th:field="*{pourcentage}"/></div>
+                <div class="col-sm-2"><button class="btn btn-primary" type="submit">D&eacute;clarer</button></div>
+            </div>
+        </form>
+
+        <!-- livrables -->
+        <h3>Mes livrables</h3>
+        <ul class="list-group">
+            <li class="list-group-item" th:each="l : ${stage.livrables}">
+                <b th:text="${l.titre}">t</b> &mdash;
+                <a th:href="${l.lien}" th:text="${l.lien}" target="_blank">lien</a>
+                <div style="color:#666;" th:text="${l.description}">desc</div>
+            </li>
+            <li class="list-group-item" th:if="${stage.livrables.isEmpty()}">Aucun livrable.</li>
+        </ul>
+        <form th:action="@{/etudiant/livrables}" th:object="${livrable}" method="post" class="well well-sm">
+            <b>D&eacute;poser un livrable :</b>
+            <div class="row">
+                <div class="col-sm-3"><input class="form-control" placeholder="Titre" th:field="*{titre}"/></div>
+                <div class="col-sm-4"><input class="form-control" placeholder="Lien (URL)" th:field="*{lien}"/></div>
+                <div class="col-sm-3"><input class="form-control" placeholder="Description" th:field="*{description}"/></div>
+                <div class="col-sm-2"><button class="btn btn-primary" type="submit">D&eacute;poser</button></div>
+            </div>
+        </form>
+
+        <!-- observations de l'encadrant -->
+        <h3>Observations de mon encadrant</h3>
+        <ul class="list-group">
+            <li class="list-group-item" th:each="o : ${stage.observations}">
+                <b th:text="${o.dateObservation}">date</b>
+                <div th:text="${o.contenu}">contenu</div>
+                <div style="color:#2a6;" th:if="${o.recommandation}"
+                     th:text="'Recommandation : ' + ${o.recommandation}">reco</div>
+            </li>
+            <li class="list-group-item" th:if="${stage.observations.isEmpty()}">Aucune observation.</li>
+        </ul>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Build Maven
+target/
+
+# Eclipse
+.settings/
+.classpath
+.project
+.factorypath
+bin/
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Logs et divers
+*.log
+.DS_Store

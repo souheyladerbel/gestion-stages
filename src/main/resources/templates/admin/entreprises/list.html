@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Entreprises</title></head>
+<body>
+<div layout:fragment="content">
+
+    <h2>Gestion des entreprises d'accueil</h2>
+    <a class="btn btn-success" th:href="@{/admin/entreprises/nouveau}">+ Nouvelle entreprise</a>
+    <hr/>
+
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr><th>Nom</th><th>Secteur</th><th>Adresse</th><th>Email</th><th>T&eacute;l&eacute;phone</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="en : ${entreprises}">
+                <td th:text="${en.nom}">Nom</td>
+                <td th:text="${en.secteur}">secteur</td>
+                <td th:text="${en.adresse}">adresse</td>
+                <td th:text="${en.email}">email</td>
+                <td th:text="${en.telephone}">tel</td>
+                <td>
+                    <a class="btn btn-xs btn-primary" th:href="@{/admin/entreprises/{id}/modifier(id=${en.id})}">Modifier</a>
+                    <a class="btn btn-xs btn-danger" th:href="@{/admin/entreprises/{id}/supprimer(id=${en.id})}"
+                       onclick="return confirm('Supprimer cette entreprise ?')">Supprimer</a>
+                </td>
+            </tr>
+            <tr th:if="${entreprises.isEmpty()}"><td colspan="6" class="text-center">Aucune entreprise.</td></tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

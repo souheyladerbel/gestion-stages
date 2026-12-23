@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Suivi du stage</title></head>
+<body>
+<div layout:fragment="content" th:object="${stage}">
+
+    <h2>Suivi du stage</h2>
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <b>Sujet :</b> <span th:text="*{sujet}">s</span><br/>
+            <b>&Eacute;tudiant :</b>
+            <span th:text="*{etudiant != null ? etudiant.nom + ' ' + etudiant.prenom : '-'}">e</span><br/>
+            <b>Entreprise :</b> <span th:text="*{entreprise != null ? entreprise.nom : '-'}">ent</span><br/>
+            <b>P&eacute;riode :</b> <span th:text="*{dateDebut}">d</span> &rarr; <span th:text="*{dateFin}">f</span><br/>
+            <b>Statut :</b> <span class="label label-primary" th:text="*{statut}">st</span>
+        </div>
+    </div>
+
+    <!-- Etapes de progression -->
+    <h3>&Eacute;tapes de progression</h3>
+    <table class="table table-bordered">
+        <thead><tr><th>Titre</th><th>Description</th><th>Avancement</th><th>&Eacute;tat</th><th>Action</th></tr></thead>
+        <tbody>
+            <tr th:each="et : *{etapes}">
+                <td th:text="${et.titre}">t</td>
+                <td th:text="${et.description}">d</td>
+                <td>
+                    <div class="progress" style="margin:0;">
+                        <div class="progress-bar" th:style="'width:' + ${et.pourcentage} + '%'"
+                             th:text="${et.pourcentage} + '%'">0%</div>
+                    </div>
+                </td>
+                <td>
+                    <span th:if="${et.validee}" class="label label-success">Valid&eacute;e</span>
+                    <span th:unless="${et.validee}" class="label label-warning">En attente</span>
+                </td>
+                <td>
+                    <form th:unless="${et.validee}" method="post"
+                          th:action="@{/enseignant/etapes/{id}/valider(id=${et.id})}">
+                        <button class="btn btn-xs btn-success" type="submit">Valider</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="*{etapes.isEmpty()}"><td colspan="5" class="text-center">Aucune &eacute;tape d&eacute;clar&eacute;e.</td></tr>
+        </tbody>
+    </table>
+
+    <!-- Reunions de suivi -->
+    <h3>R&eacute;unions de suivi</h3>
+    <ul class="list-group">
+        <li class="list-group-item" th:each="r : *{reunions}">
+            <b th:text="${r.dateReunion}">date</b> &mdash; <span th:text="${r.objet}">objet</span>
+            <div th:text="${r.compteRendu}" style="color:#666;">cr</div>
+        </li>
+        <li class="list-group-item" th:if="*{reunions.isEmpty()}">Aucune r&eacute;union.</li>
+    </ul>
+    <form th:action="@{/enseignant/stages/{id}/reunions(id=*{id})}" th:object="${reunion}"
+          method="post" class="well well-sm">
+        <b>Ajouter une r&eacute;union :</b>
+        <div class="row">
+            <div class="col-sm-3"><input type="date" class="form-control" th:field="*{dateReunion}"/></div>
+            <div class="col-sm-4"><input class="form-control" placeholder="Objet" th:field="*{objet}"/></div>
+            <div class="col-sm-4"><input class="form-control" placeholder="Compte rendu" th:field="*{compteRendu}"/></div>
+            <div class="col-sm-1"><button class="btn btn-primary" type="submit">+</button></div>
+        </div>
+    </form>
+
+    <!-- Observations -->
+    <h3>Observations &amp; recommandations</h3>
+    <ul class="list-group">
+        <li class="list-group-item" th:each="o : *{observations}">
+            <b th:text="${o.dateObservation}">date</b>
+            <div th:text="${o.contenu}">contenu</div>
+            <div style="color:#2a6;" th:if="${o.recommandation}"
+                 th:text="'Recommandation : ' + ${o.recommandation}">reco</div>
+        </li>
+        <li class="list-group-item" th:if="*{observations.isEmpty()}">Aucune observation.</li>
+    </ul>
+    <form th:action="@{/enseignant/stages/{id}/observations(id=*{id})}" th:object="${observation}"
+          method="post" class="well well-sm">
+        <b>Ajouter une observation :</b>
+        <div class="row">
+            <div class="col-sm-3"><input type="date" class="form-control" th:field="*{dateObservation}"/></div>
+            <div class="col-sm-4"><input class="form-control" placeholder="Observation" th:field="*{contenu}"/></div>
+            <div class="col-sm-4"><input class="form-control" placeholder="Recommandation" th:field="*{recommandation}"/></div>
+            <div class="col-sm-1"><button class="btn btn-primary" type="submit">+</button></div>
+        </div>
+    </form>
+
+    <!-- Livrables (consultation) -->
+    <h3>Livrables de l'&eacute;tudiant</h3>
+    <ul class="list-group">
+        <li class="list-group-item" th:each="l : *{livrables}">
+            <b th:text="${l.titre}">titre</b> &mdash;
+            <a th:href="${l.lien}" th:text="${l.lien}" target="_blank">lien</a>
+            <div style="color:#666;" th:text="${l.description}">desc</div>
+        </li>
+        <li class="list-group-item" th:if="*{livrables.isEmpty()}">Aucun livrable d&eacute;pos&eacute;.</li>
+    </ul>
+
+    <a class="btn btn-default" th:href="@{/enseignant}">&larr; Retour</a>
+
+</div>
+</body>
+</html>

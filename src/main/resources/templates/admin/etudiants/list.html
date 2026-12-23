@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>&Eacute;tudiants</title></head>
+<body>
+<div layout:fragment="content">
+
+    <h2>Gestion des &eacute;tudiants</h2>
+    <a class="btn btn-success" th:href="@{/admin/etudiants/nouveau}">+ Nouvel &eacute;tudiant</a>
+    <hr/>
+
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Matricule</th><th>Nom</th><th>Pr&eacute;nom</th><th>Email</th>
+                <th>Niveau</th><th>Fili&egrave;re</th><th>Encadrant</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="e : ${etudiants}">
+                <td th:text="${e.matricule}">M</td>
+                <td th:text="${e.nom}">Nom</td>
+                <td th:text="${e.prenom}">Prenom</td>
+                <td th:text="${e.email}">email</td>
+                <td th:text="${e.niveau}">niveau</td>
+                <td th:text="${e.filiere}">filiere</td>
+                <td th:text="${e.encadrant != null ? e.encadrant.nom + ' ' + e.encadrant.prenom : '-'}">-</td>
+                <td>
+                    <a class="btn btn-xs btn-primary" th:href="@{/admin/etudiants/{id}/modifier(id=${e.id})}">Modifier</a>
+                    <a class="btn btn-xs btn-info" th:href="@{/admin/etudiants/{id}/affecter(id=${e.id})}">Affecter</a>
+                    <a class="btn btn-xs btn-danger" th:href="@{/admin/etudiants/{id}/supprimer(id=${e.id})}"
+                       onclick="return confirm('Supprimer cet &eacute;tudiant ?')">Supprimer</a>
+                </td>
+            </tr>
+            <tr th:if="${etudiants.isEmpty()}">
+                <td colspan="8" class="text-center">Aucun &eacute;tudiant.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

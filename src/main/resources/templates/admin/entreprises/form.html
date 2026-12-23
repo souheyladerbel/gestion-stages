@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Entreprise</title></head>
+<body>
+<div layout:fragment="content">
+
+    <h2 th:text="${entreprise.id == null} ? 'Ajouter une entreprise' : 'Modifier entreprise'">Formulaire</h2>
+    <hr/>
+
+    <form th:action="@{/admin/entreprises}" th:object="${entreprise}" method="post"
+          class="form-horizontal" style="max-width:600px;">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Nom</label>
+            <div class="col-sm-9"><input class="form-control" th:field="*{nom}" required/></div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Secteur</label>
+            <div class="col-sm-9"><input class="form-control" th:field="*{secteur}"/></div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Adresse</label>
+            <div class="col-sm-9"><input class="form-control" th:field="*{adresse}"/></div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">Email</label>
+            <div class="col-sm-9"><input type="email" class="form-control" th:field="*{email}"/></div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">T&eacute;l&eacute;phone</label>
+            <div class="col-sm-9"><input class="form-control" th:field="*{telephone}"/></div>
+        </div>
+        <div class="form-group">
+            <div class="col-sm-offset-3 col-sm-9">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a class="btn btn-default" th:href="@{/admin/entreprises}">Annuler</a>
+            </div>
+        </div>
+    </form>
+
+</div>
+</body>
+</html>

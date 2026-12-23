@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Affecter un encadrant</title></head>
+<body>
+<div layout:fragment="content">
+
+    <h2>Affecter un encadrant</h2>
+    <p>&Eacute;tudiant : <b th:text="${etudiant.nom + ' ' + etudiant.prenom}">Nom</b></p>
+    <hr/>
+
+    <form th:action="@{/admin/etudiants/{id}/affecter(id=${etudiant.id})}" method="post"
+          style="max-width:500px;">
+        <div class="form-group">
+            <label>Enseignant encadrant</label>
+            <select name="enseignantId" class="form-control" required>
+                <option th:each="ens : ${enseignants}"
+                        th:value="${ens.id}"
+                        th:text="${ens.nom + ' ' + ens.prenom + ' (' + ens.specialite + ')'}">prof</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Affecter</button>
+        <a class="btn btn-default" th:href="@{/admin/etudiants}">Annuler</a>
+    </form>
+
+</div>
+</body>
+</html>
