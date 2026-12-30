@@ -49,12 +49,15 @@ com.iit.gestionstages
 
 La base `gestion_stages` et les tables sont créées automatiquement.
 
-## Lancer avec Docker
+## Lancer avec Docker (3 conteneurs)
 ```
 docker compose up --build
 ```
-Cela démarre deux conteneurs : **MySQL** et l'**application**.
-Application disponible sur http://localhost:8080.
+Cela démarre **trois conteneurs** :
+1. **mysql** — base de données MySQL 8 (exposée sur le port hôte 3307)
+2. **app** — l'application Spring Boot → http://localhost:8080
+3. **phpmyadmin** — interface web de la base → http://localhost:8081
+   (serveur `mysql`, utilisateur `root`, mot de passe `root`)
 
 ## API REST (interface CSR)
 - `GET /api/stages` — liste des stages (JSON)
