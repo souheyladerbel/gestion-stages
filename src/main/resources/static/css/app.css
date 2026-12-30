@@ -190,3 +190,72 @@ select.form-control{ cursor:pointer; }
   .main{ margin-left:0; padding:20px; }
   .layout{ flex-direction:column; }
 }
+
+
+/* ============================================================
+   Finitions design v2 — profondeur, dégradés, animations
+   ============================================================ */
+
+/* Fond légèrement dégradé (au lieu d'un gris plat) */
+body{
+  background:
+    radial-gradient(1100px 560px at 100% -8%, rgba(99,102,241,.07), transparent 60%),
+    radial-gradient(820px 460px at -8% 112%, rgba(168,85,247,.06), transparent 55%),
+    var(--bg) !important;
+  background-attachment:fixed !important;
+}
+
+/* Cartes : profondeur + léger soulèvement au survol */
+.panel,.well{ transition:box-shadow .22s ease, transform .22s ease; }
+.panel:hover,.well:hover{
+  box-shadow:0 2px 6px rgba(15,23,42,.08), 0 18px 42px rgba(15,23,42,.10);
+  transform:translateY(-3px);
+}
+
+/* Chiffres des cartes statistiques en dégradé */
+.panel-primary > .panel-body,
+.panel-info > .panel-body,
+.panel-success > .panel-body,
+.panel-warning > .panel-body{
+  font-weight:800 !important;
+  background:linear-gradient(135deg,var(--primary),#a855f7);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+  width:fit-content;
+}
+
+/* Boutons : dégradé + ombre colorée */
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark)) !important;
+  box-shadow:0 6px 16px rgba(99,102,241,.28) !important;
+}
+.btn-primary:hover{ box-shadow:0 9px 24px rgba(99,102,241,.40) !important; }
+.btn-success{ background:linear-gradient(135deg,#10b981,#059669) !important; box-shadow:0 6px 16px rgba(16,185,129,.26) !important; }
+.btn-info{ background:linear-gradient(135deg,#3b82f6,#2563eb) !important; box-shadow:0 6px 16px rgba(59,130,246,.24) !important; }
+.btn-danger{ background:linear-gradient(135deg,#ef4444,#dc2626) !important; box-shadow:0 6px 16px rgba(239,68,68,.24) !important; }
+
+/* Barre latérale : accent blanc à gauche de l'onglet actif + dégradé */
+.sidebar .menu a.active{
+  background:linear-gradient(90deg,var(--primary),var(--primary-dark)) !important;
+  box-shadow:inset 3px 0 0 #fff;
+}
+.sidebar .brand .logo{ box-shadow:0 6px 16px rgba(99,102,241,.35); }
+
+/* Lignes de tableau : transition douce */
+.table > tbody > tr{ transition:background .15s ease; }
+
+/* Barre de progression : reflet animé */
+.progress-bar{ position:relative; overflow:hidden; }
+.progress-bar::after{
+  content:""; position:absolute; top:0; left:0; right:0; bottom:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+  transform:translateX(-100%); animation:cf-shine 2.4s infinite;
+}
+@keyframes cf-shine{ to{ transform:translateX(100%); } }
+
+/* Apparition douce du contenu au chargement */
+.main > *{ animation:cf-fadeup .45s ease both; }
+@keyframes cf-fadeup{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+
+/* Badges : léger relief */
+.label{ box-shadow:0 1px 2px rgba(15,23,42,.06); }
