@@ -56,7 +56,7 @@
         </li>
         <li class="list-group-item" th:if="*{reunions.isEmpty()}">Aucune r&eacute;union.</li>
     </ul>
-    <form th:action="@{/enseignant/stages/{id}/reunions(id=*{id})}" th:object="${reunion}"
+    <form th:action="@{/enseignant/stages/{id}/reunions(id=${stage.id})}" th:object="${reunion}"
           method="post" class="well well-sm">
         <b>Ajouter une r&eacute;union :</b>
         <div class="row">
@@ -78,7 +78,7 @@
         </li>
         <li class="list-group-item" th:if="*{observations.isEmpty()}">Aucune observation.</li>
     </ul>
-    <form th:action="@{/enseignant/stages/{id}/observations(id=*{id})}" th:object="${observation}"
+    <form th:action="@{/enseignant/stages/{id}/observations(id=${stage.id})}" th:object="${observation}"
           method="post" class="well well-sm">
         <b>Ajouter une observation :</b>
         <div class="row">
