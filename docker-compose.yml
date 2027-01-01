@@ -37,6 +37,12 @@ services:
       SERVER_PORT: 8080
     ports:
       - "8080:8080"            # interface SSR : http://localhost:8080
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8080' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
 
   # ======================================================
   # 3) Conteneur CSR  (API REST / client JavaScript)  ->  port 8070
@@ -47,6 +53,8 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+      app-ssr:
+        condition: service_healthy   # demarre apres le SSR (schema + donnees deja crees)
     environment:
       DB_HOST: mysql
       DB_PORT: 3306
@@ -54,6 +62,7 @@ services:
       DB_USER: root
       DB_PASSWORD: root
       SERVER_PORT: 8070
+      APP_SEED: "false"              # le CSR n'initialise pas les donnees (evite les doublons)
     ports:
       - "8070:8070"            # API CSR : http://localhost:8070/api/stages
 

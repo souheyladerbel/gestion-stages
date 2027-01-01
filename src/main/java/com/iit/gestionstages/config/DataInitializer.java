@@ -1,6 +1,7 @@
 package com.iit.gestionstages.config;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import com.iit.gestionstages.entity.Administrateur;
@@ -13,6 +14,9 @@ import com.iit.gestionstages.repository.RoleRepository;
 import com.iit.gestionstages.repository.UtilisateurRepository;
 
 @Component
+// Initialisation des donnees uniquement quand app.seed=true (defaut).
+// Le conteneur CSR demarre avec APP_SEED=false : il n'initialise pas (evite les doublons en base partagee).
+@ConditionalOnProperty(name = "app.seed", havingValue = "true", matchIfMissing = true)
 public class DataInitializer implements CommandLineRunner {
 
     private final RoleRepository roleRepository;
