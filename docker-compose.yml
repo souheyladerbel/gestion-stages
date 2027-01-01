@@ -1,6 +1,8 @@
 services:
 
-  # ---- 1) Base de donnees MySQL ----
+  # ======================================================
+  # 1) Base de donnees MySQL
+  # ======================================================
   mysql:
     image: mysql:8.0
     container_name: gestion-stages-mysql
@@ -8,7 +10,7 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: gestion_stages
     ports:
-      - "3307:3306"            # 3307 sur la machine pour ne pas gener XAMPP (3306)
+      - "3307:3306"            # 3307 cote machine pour ne pas gener XAMPP (3306)
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -17,10 +19,12 @@ services:
       timeout: 5s
       retries: 10
 
-  # ---- 2) Application Spring Boot ----
-  app:
+  # ======================================================
+  # 2) Conteneur SSR  (interface web Thymeleaf)  ->  port 8080
+  # ======================================================
+  app-ssr:
     build: .
-    container_name: gestion-stages-app
+    container_name: gestion-stages-ssr
     depends_on:
       mysql:
         condition: service_healthy
@@ -30,21 +34,28 @@ services:
       DB_NAME: gestion_stages
       DB_USER: root
       DB_PASSWORD: root
+      SERVER_PORT: 8080
     ports:
-      - "8080:8080"
+      - "8080:8080"            # interface SSR : http://localhost:8080
 
-  # ---- 3) phpMyAdmin (interface web de la base) ----
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    container_name: gestion-stages-phpmyadmin
+  # ======================================================
+  # 3) Conteneur CSR  (API REST / client JavaScript)  ->  port 8070
+  # ======================================================
+  app-csr:
+    build: .
+    container_name: gestion-stages-csr
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     environment:
-      PMA_HOST: mysql
-      PMA_PORT: 3306
-      MYSQL_ROOT_PASSWORD: root
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: gestion_stages
+      DB_USER: root
+      DB_PASSWORD: root
+      SERVER_PORT: 8070
     ports:
-      - "8081:80"
+      - "8070:8070"            # API CSR : http://localhost:8070/api/stages
 
 volumes:
   mysql_data:

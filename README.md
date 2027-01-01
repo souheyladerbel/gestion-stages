@@ -53,11 +53,13 @@ La base `gestion_stages` et les tables sont créées automatiquement.
 ```
 docker compose up --build
 ```
-Cela démarre **trois conteneurs** :
-1. **mysql** — base de données MySQL 8 (exposée sur le port hôte 3307)
-2. **app** — l'application Spring Boot → http://localhost:8080
-3. **phpmyadmin** — interface web de la base → http://localhost:8081
-   (serveur `mysql`, utilisateur `root`, mot de passe `root`)
+Cela démarre **trois conteneurs** sur des ports distincts :
+1. **mysql** — base de données MySQL 8 (port hôte 3307)
+2. **app-ssr** — conteneur SSR, interface web Thymeleaf → http://localhost:8080
+3. **app-csr** — conteneur CSR, API REST (JSON) → http://localhost:8070/api/stages
+
+Les conteneurs SSR et CSR sont deux déploiements de l'application (même image) sur
+deux ports différents, tous deux reliés à la même base MySQL.
 
 ## API REST (interface CSR)
 - `GET /api/stages` — liste des stages (JSON)

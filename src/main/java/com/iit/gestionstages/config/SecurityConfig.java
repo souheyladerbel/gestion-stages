@@ -42,9 +42,13 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+            // l'API REST (conteneur CSR) est accessible sans session + sans CSRF (testable avec ARC/Postman)
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
             .authorizeHttpRequests(auth -> auth
                 // ressources publiques
                 .requestMatchers("/login", "/css/**", "/js/**").permitAll()
+                // API REST (mode CSR) ouverte
+                .requestMatchers("/api/**").permitAll()
                 // acces par role
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/enseignant/**").hasRole("ENSEIGNANT")
